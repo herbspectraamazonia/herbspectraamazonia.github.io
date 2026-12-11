@@ -471,6 +471,9 @@ a.contato-card:hover { border-color: $folha; color: $tinta; }
 // Realização em duas linhas iguais (4 + 4) em telas largas
 @media (min-width: 992px) {
   .logos-realizacao .logos-lista { display: grid; grid-template-columns: repeat(4, max-content); justify-content: start; justify-items: center; gap: 1.4rem 3.2rem; }
+  // Apoio: 4 na primeira linha e o MCTI centralizado embaixo
+  .logos-apoio .logos-lista { display: grid; grid-template-columns: repeat(4, max-content); justify-content: start; justify-items: center; gap: 1.4rem 3.2rem; }
+  .logos-apoio .logos-lista img[src*="mcti"] { grid-column: 1 / -1; justify-self: center; }
 }
 
 
@@ -553,3 +556,5 @@ a.contato-card:hover { border-color: $folha; color: $tinta; }
   .momento-seta { display: none; }
 }
 .momento:nth-of-type(2) .momento-foto img { object-position: center 75%; }
+.logos-lista img[src*="07-ledt"] { max-width: 210px; }
+.logos-lista img[src*="mcti"] { max-width: 340px; }
