@@ -37,6 +37,19 @@ agora_html("en")
 :::
 
 ::: {.secao .column-page}
+[First things first]{.eyebrow}
+
+## What is a herbarium?
+
+A herbarium is a library of plants. Instead of books, it keeps specimens: dried, pressed branches, each with its own name and story.
+
+```{r}
+#| output: asis
+herbario_html("en")
+```
+:::
+
+::: {.secao .column-page}
 [How it works]{.eyebrow}
 
 ## From specimen to spectrum, in seconds
@@ -45,7 +58,7 @@ Amazonian herbaria hold decades of specimens identified by specialists. These co
 
 ```{r}
 #| output: asis
-fluxo_html("en")
+momentos_html("en")
 ```
 
 ::: {.origem .leitura}

@@ -4,3 +4,5 @@ _idiomas/
 .quarto/
 
 /.quarto/
+
+**/*.quarto_ipynb

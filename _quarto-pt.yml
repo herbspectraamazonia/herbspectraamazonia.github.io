@@ -24,7 +24,7 @@ website:
     - href: cursos.qmd
       text: Cursos
     - href: recursos.qmd
-      text: Recursos
+      text: Ferramentas
     - href: equipe.qmd
       text: Equipe
     - href: publicacoes.qmd

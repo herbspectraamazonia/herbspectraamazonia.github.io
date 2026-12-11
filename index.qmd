@@ -37,6 +37,19 @@ agora_html("pt")
 :::
 
 ::::: {.secao .column-page}
+[Antes de tudo]{.eyebrow}
+
+## O que é um herbário?
+
+Um herbário é uma biblioteca de plantas. Em vez de livros, ele guarda exsicatas: ramos secos e prensados, cada um com seu nome e sua história.
+
+```{r}
+#| output: asis
+herbario_html("pt")
+```
+:::
+
+::: {.secao .column-page}
 [Como funciona]{.eyebrow}
 
 ## Da exsicata ao espectro, em segundos
@@ -45,7 +58,7 @@ Os herbários da Amazônia guardam décadas de coletas, identificadas por especi
 
 ```{r}
 #| output: asis
-fluxo_html("pt")
+momentos_html("pt")
 ```
 
 :::: {.origem .leitura}

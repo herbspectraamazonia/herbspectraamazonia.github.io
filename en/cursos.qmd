@@ -107,7 +107,7 @@ Herbarium technicians, curators, undergraduate and graduate students, and resear
 
 Every workshop follows the same protocol for measuring herbarium specimens, based on the [iHerbSpec Protocol](https://iherbspec.github.io/protocol.html){target="_blank"}, developed by an international community of herbaria. It covers everything from sample preparation and instrument calibration to recording spectra and their metadata. This is what allows data from different herbaria to be combined into a single collection.
 
-[See the protocol and other resources](recursos.qmd){.link-seta}
+[See the protocol and other tools](recursos.qmd){.link-seta}
 
 ::: convite
 ### Would you like a course at your herbarium?

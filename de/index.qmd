@@ -37,6 +37,19 @@ agora_html("de")
 :::
 
 ::: {.secao .column-page}
+[Zuerst das Wichtigste]{.eyebrow}
+
+## Was ist ein Herbarium?
+
+Ein Herbarium ist eine Bibliothek der Pflanzen. Statt Büchern bewahrt es Herbarbelege auf: getrocknete, gepresste Zweige, jeder mit seinem Namen und seiner Geschichte.
+
+```{r}
+#| output: asis
+herbario_html("de")
+```
+:::
+
+::: {.secao .column-page}
 [So funktioniert es]{.eyebrow}
 
 ## Vom Herbarbeleg zum Spektrum – in Sekunden
@@ -45,7 +58,7 @@ Die Herbarien Amazoniens bewahren Belege aus Jahrzehnten, bestimmt von Fachleute
 
 ```{r}
 #| output: asis
-fluxo_html("de")
+momentos_html("de")
 ```
 
 ::: {.origem .leitura}

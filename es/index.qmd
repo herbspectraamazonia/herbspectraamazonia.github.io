@@ -37,6 +37,19 @@ agora_html("es")
 :::
 
 ::: {.secao .column-page}
+[Antes que nada]{.eyebrow}
+
+## ¿Qué es un herbario?
+
+Un herbario es una biblioteca de plantas. En lugar de libros, guarda exsicatas: ramas secas y prensadas, cada una con su nombre y su historia.
+
+```{r}
+#| output: asis
+herbario_html("es")
+```
+:::
+
+::: {.secao .column-page}
 [Cómo funciona]{.eyebrow}
 
 ## De la exsicata al espectro, en segundos
@@ -45,7 +58,7 @@ Los herbarios de la Amazonía guardan décadas de colectas identificadas por esp
 
 ```{r}
 #| output: asis
-fluxo_html("es")
+momentos_html("es")
 ```
 
 ::: {.origem .leitura}

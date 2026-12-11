@@ -1,10 +1,10 @@
 ---
-pagetitle: "Recursos · HerbSpectra-Amazônia"
+pagetitle: "Ferramentas · HerbSpectra-Amazônia"
 description: "Protocolo, ferramentas, palestras e materiais da Rede de Herbários Espectrais da Amazônia."
 ---
 
 ::: {.cabecalho .column-page}
-[Recursos]{.eyebrow}
+[Ferramentas]{.eyebrow}
 
 # Para aprender e trabalhar com espectros
 
@@ -38,19 +38,19 @@ O protocolo padroniza o fluxo de medição, os nomes dos arquivos, os metadados,
 ::: recurso-txt
 [Ferramentas · Coleta]{.eyebrow}
 
-## herbflow NIR Collection Kit
+## HerbFlow
 
-Kit para coletar os espectros e seus metadados de forma harmonizada: planilha de coleta, organização das leituras e um gerador de artefato padronizado, pronto para arquivar e compartilhar, seguindo o protocolo iHerbSpec. Desenvolvido por Luiz Henrique Melo (Herbário INPA).
+Aplicativo gratuito para Windows que reúne, num só lugar, a coleta de metadados, fotos e leituras espectrais das exsicatas, e gera um pacote de dados padronizado, pronto para arquivar e compartilhar, seguindo o protocolo iHerbSpec. Desenvolvido por Luiz Henrique Melo (Herbário INPA).
 
-[Em desenvolvimento · v0.2.0]{.selo}
+[v0.3.0 · Windows · gratuito]{.selo}
 
 ::: recurso-acoes
-[Abrir o guia <i class="bi bi-arrow-up-right"></i>](https://darthgrogu.github.io/herbflow-nir-collection-kit/){.btn-verde target="_blank"}
+[Conhecer o HerbFlow <i class="bi bi-arrow-up-right"></i>](https://darthgrogu.github.io/herbflow/){.btn-verde target="_blank"}
 :::
 :::
 
 ::: {.recurso-visual .visual-flow}
-<span class="rv-sigla">herbflow</span><span class="rv-sub">NIR Collection Kit</span><span class="rv-ver">iHerbSpec</span>
+<span class="rv-sigla">HerbFlow</span><span class="rv-sub">App para Windows</span><span class="rv-ver">v0.3.0</span>
 :::
 :::
 :::
@@ -62,7 +62,7 @@ Kit para coletar os espectros e seus metadados de forma harmonizada: planilha de
 
 ## ISClab
 
-Aplicativo online para carregar as leituras feitas no herbário (inclusive as organizadas pelo herbflow), revisar sessões e aparelhos, aplicar pré-processamentos (SNV, MSC, derivadas) e explorar os espectros por espécie, direto no navegador.
+Aplicativo online para carregar as leituras feitas no herbário (inclusive as organizadas pelo HerbFlow), revisar sessões e aparelhos, aplicar pré-processamentos (SNV, MSC, derivadas) e explorar os espectros por espécie, direto no navegador.
 
 [Versão de teste]{.selo}
 

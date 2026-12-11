@@ -144,7 +144,7 @@ h2 { border-bottom: 0; }
   animation: pulso 1.8s infinite;
 }
 @keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(255, 90, 95, .55); } 70% { box-shadow: 0 0 0 12px rgba(255, 90, 95, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 90, 95, 0); } }
-@media (prefers-reduced-motion: reduce) { .agora-pulse, .pin-andamento { animation: none !important; } .hero .giro.sai { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .agora-pulse, .pin-andamento, .museu-andamento { animation: none !important; } .hero .giro.sai { transform: none; } }
 
 // ---------- Passos (como funciona) ----------
 .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin-top: 2rem; counter-reset: passo; }
@@ -174,6 +174,28 @@ h2 { border-bottom: 0; }
   .numero-l { display: block; font-size: .9rem; margin-top: .35rem; color: rgba(255, 255, 255, .72); }
 }
 .page-claro .numero { border-top-color: $linha; .numero-n { color: $floresta; } .numero-l { color: $cinza; } }
+
+// ---------- O que é um herbário ----------
+.herb-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 1.8rem; }
+.herb-card {
+  background: $creme; border-radius: 1.2rem; overflow: hidden; padding-bottom: 1.2rem;
+  h3 { font-size: 1.08rem; margin: 1rem 1.2rem .4rem; }
+  p { font-size: .92rem; margin: 0 1.2rem; color: $cinza; line-height: 1.55; }
+}
+.herb-foto { aspect-ratio: 4 / 3; overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; display: block; } }
+.par { display: grid; grid-template-columns: minmax(240px, .9fr) 2fr; gap: 2rem; align-items: center; margin-top: 3rem; }
+.par-h { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: .3rem 0 .8rem; }
+.par-zoom { font-size: .85rem; color: $cinza; }
+.par-fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.par-item {
+  margin: 0;
+  a { display: block; border-radius: 1rem; overflow: hidden; box-shadow: 0 10px 30px rgba(15, 40, 23, .14); }
+  img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; transition: transform .4s ease; }
+  a:hover img { transform: scale(1.03); }
+  figcaption { margin-top: .6rem; font-size: .92rem; em { display: block; font-weight: 600; color: $floresta; } span { color: $cinza; font-size: .82rem; } }
+}
+@media (max-width: 991px) { .herb-cards { grid-template-columns: repeat(2, 1fr); } .par { grid-template-columns: 1fr; } }
+@media (max-width: 575px) { .herb-cards { grid-template-columns: 1fr; } }
 
 // ---------- Em números ----------
 .indicadores { display: grid; grid-template-columns: minmax(240px, .9fr) 2fr; gap: 1rem; margin-top: 2rem; }
@@ -216,6 +238,20 @@ h2 { border-bottom: 0; }
 .pin-previsto { background: #7fd8ff; }
 .pin-andamento { background: #ff5a5f; animation: pulso 1.8s infinite; }
 .pin-hub { width: 22px; height: 22px; margin: 0 !important; background: #ffd23f; border-width: 3px; }
+// Marcadores do mapa: ícone de museu/herbário, com a cor do status
+.museu {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px;
+  border: 2px solid #fff; color: #10301a; font-size: 14px; line-height: 1;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .5);
+}
+.museu-realizado { background: #ffd23f; }
+.museu-previsto { background: #7fd8ff; }
+.museu-andamento { background: #ff5a5f; animation: pulso 1.8s infinite; }
+.museu-hub { width: 36px; height: 36px; border-radius: 11px; font-size: 19px; border-width: 3px; }
+.leg-item .museu { width: 18px; height: 18px; border-radius: 6px; font-size: 10px; border-width: 1.5px; box-shadow: none; }
+.pop-com-foto .leaflet-popup-content { margin: 0 0 12px; width: 240px !important; }
+.pop-com-foto .pop { padding: 0 14px; }
+.pop-foto { display: block; width: 100%; height: 130px; object-fit: cover; border-radius: 12px 12px 0 0; margin-bottom: 10px; }
 .leaflet-tooltip.map-label {
   background: rgba(9, 22, 14, .85); color: #fff; border: 0; box-shadow: none; font-weight: 700; font-size: .72rem;
   letter-spacing: .04em; padding: 1px 6px; border-radius: 4px;
@@ -432,6 +468,10 @@ a.contato-card:hover { border-color: $folha; color: $tinta; }
 .logos-nota { font-size: .85rem; color: $cinza; margin: .9rem 0 0; max-width: 760px; }
 .logos-lista { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2.2rem; }
 .logos-lista img { height: 72px; width: auto; max-width: 170px; object-fit: contain; }
+// Realização em duas linhas iguais (4 + 4) em telas largas
+@media (min-width: 992px) {
+  .logos-realizacao .logos-lista { display: grid; grid-template-columns: repeat(4, max-content); justify-content: start; justify-items: center; gap: 1.4rem 3.2rem; }
+}
 
 
 // ---------- Fluxo passo a passo ----------
@@ -496,3 +536,20 @@ a.contato-card:hover { border-color: $folha; color: $tinta; }
   .faixa-escura { padding: 3.5rem 0; }
   .cabecalho { padding-top: 2.5rem; }
 }
+
+// ---- Como funciona: tres momentos ----
+.momentos { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 1rem; align-items: start; margin-top: 1.6rem; }
+.momento { margin: 0; background: #fff; border-radius: 1.2rem; overflow: hidden; box-shadow: 0 6px 22px rgba(20, 50, 30, .08);
+  figcaption { padding: 1.1rem 1.3rem 1.4rem; }
+  h3 { font-size: 1.15rem; margin: .2rem 0 .45rem; }
+  p { font-size: .94rem; color: $cinza; line-height: 1.55; margin: 0; }
+}
+.momento-foto { aspect-ratio: 4 / 3; overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; display: block; } }
+.momento-n { font-family: 'Barlow', sans-serif; font-weight: 700; font-size: .85rem; letter-spacing: .12em; color: $folha; }
+.momento-seta { align-self: center; font-size: 1.5rem; color: $folha; margin-top: -4rem; }
+.momentos-prot { margin-top: 1.4rem; font-size: .95rem; color: $cinza; i.bi-clipboard-check { color: $folha; margin-right: .3rem; } .link-seta { margin-left: .4rem; white-space: nowrap; } }
+@media (max-width: 991.98px) {
+  .momentos { grid-template-columns: 1fr; gap: 1.2rem; max-width: 520px; }
+  .momento-seta { display: none; }
+}
+.momento:nth-of-type(2) .momento-foto img { object-position: center 75%; }

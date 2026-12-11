@@ -6,6 +6,8 @@ project:
     - /assets/images/hero/*
     - /assets/images/logos/**
     - /assets/images/galeria/*
+    - /assets/images/herbarios/*
+    - /assets/images/herbario/*
 
 # ------------------------------------------------------------------
 # IDIOMAS

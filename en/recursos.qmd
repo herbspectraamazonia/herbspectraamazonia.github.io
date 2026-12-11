@@ -1,10 +1,10 @@
 ---
-pagetitle: "Resources · HerbSpectra-Amazon"
+pagetitle: "Tools · HerbSpectra-Amazon"
 description: "Protocol, tools, talks and materials from the Amazon Spectral Herbarium Network."
 ---
 
 ::: {.cabecalho .column-page}
-[Resources]{.eyebrow}
+[Tools]{.eyebrow}
 
 # For learning and working with spectra
 
@@ -38,19 +38,19 @@ The protocol standardizes the measurement workflow, file naming, metadata, instr
 ::: recurso-txt
 [Tools · Data collection]{.eyebrow}
 
-## herbflow NIR Collection Kit
+## HerbFlow
 
-A kit for collecting spectra and their metadata in a harmonized way: a collection spreadsheet, organization of readings and a generator of standardized artifacts, ready to archive and share, following the iHerbSpec protocol. Developed by Luiz Henrique Melo (INPA Herbarium).
+A free Windows app that brings together, in one place, the collection of metadata, photos and spectral readings from herbarium specimens, and produces a standardized data package ready to archive and share, following the iHerbSpec protocol. Developed by Luiz Henrique Melo (INPA Herbarium).
 
-[In development · v0.2.0 (in Portuguese)]{.selo}
+[v0.3.0 · Windows · free (in Portuguese)]{.selo}
 
 ::: recurso-acoes
-[Open the guide <i class="bi bi-arrow-up-right"></i>](https://darthgrogu.github.io/herbflow-nir-collection-kit/){.btn-verde target="_blank"}
+[Explore HerbFlow <i class="bi bi-arrow-up-right"></i>](https://darthgrogu.github.io/herbflow/){.btn-verde target="_blank"}
 :::
 :::
 
 ::: {.recurso-visual .visual-flow}
-<span class="rv-sigla">herbflow</span><span class="rv-sub">NIR Collection Kit</span><span class="rv-ver">iHerbSpec</span>
+<span class="rv-sigla">HerbFlow</span><span class="rv-sub">Windows app</span><span class="rv-ver">v0.3.0</span>
 :::
 :::
 :::
@@ -62,7 +62,7 @@ A kit for collecting spectra and their metadata in a harmonized way: a collectio
 
 ## ISClab
 
-An online app to load herbarium measurements (including those organized with herbflow), review sessions and instruments, apply pre-processing (SNV, MSC, derivatives) and explore spectra by species, right in the browser.
+An online app to load herbarium measurements (including those organized with HerbFlow), review sessions and instruments, apply pre-processing (SNV, MSC, derivatives) and explore spectra by species, right in the browser.
 
 [Test version (in Portuguese)]{.selo}
 

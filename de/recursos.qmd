@@ -1,10 +1,10 @@
 ---
-pagetitle: "Ressourcen · HerbSpectra-Amazonien"
+pagetitle: "Werkzeuge · HerbSpectra-Amazonien"
 description: "Protokoll, Werkzeuge, Vorträge und Materialien des Netzwerks spektraler Herbarien Amazoniens."
 ---
 
 ::: {.cabecalho .column-page}
-[Ressourcen]{.eyebrow}
+[Werkzeuge]{.eyebrow}
 
 # Lernen und arbeiten mit Spektren
 
@@ -38,19 +38,19 @@ Das Protokoll standardisiert den Messablauf, die Dateibenennung, die Metadaten, 
 ::: recurso-txt
 [Werkzeuge · Datenerhebung]{.eyebrow}
 
-## herbflow NIR Collection Kit
+## HerbFlow
 
-Ein Kit, um Spektren und ihre Metadaten einheitlich zu erfassen: Erfassungstabelle, Organisation der Messungen und ein Generator für standardisierte Datenpakete, bereit zur Archivierung und Weitergabe gemäß dem iHerbSpec-Protokoll. Entwickelt von Luiz Henrique Melo (Herbarium INPA).
+Eine kostenlose Windows-App, die das Erfassen von Metadaten, Fotos und Spektralmessungen an Herbarbelegen an einem Ort vereint und ein standardisiertes Datenpaket erzeugt, bereit zum Archivieren und Teilen, gemäß dem iHerbSpec-Protokoll. Entwickelt von Luiz Henrique Melo (Herbarium INPA).
 
-[In Entwicklung · v0.2.0 (auf Portugiesisch)]{.selo}
+[v0.3.0 · Windows · kostenlos (auf Portugiesisch)]{.selo}
 
 ::: recurso-acoes
-[Zur Anleitung <i class="bi bi-arrow-up-right"></i>](https://darthgrogu.github.io/herbflow-nir-collection-kit/){.btn-verde target="_blank"}
+[HerbFlow ansehen <i class="bi bi-arrow-up-right"></i>](https://darthgrogu.github.io/herbflow/){.btn-verde target="_blank"}
 :::
 :::
 
 ::: {.recurso-visual .visual-flow}
-<span class="rv-sigla">herbflow</span><span class="rv-sub">NIR Collection Kit</span><span class="rv-ver">iHerbSpec</span>
+<span class="rv-sigla">HerbFlow</span><span class="rv-sub">Windows-App</span><span class="rv-ver">v0.3.0</span>
 :::
 :::
 :::
@@ -62,7 +62,7 @@ Ein Kit, um Spektren und ihre Metadaten einheitlich zu erfassen: Erfassungstabel
 
 ## ISClab
 
-Eine Online-Anwendung, um Herbarmessungen (auch die mit herbflow organisierten) zu laden, Sitzungen und Geräte zu prüfen, Vorverarbeitungen (SNV, MSC, Ableitungen) anzuwenden und die Spektren nach Arten zu erkunden – direkt im Browser.
+Eine Online-Anwendung, um Herbarmessungen (auch die mit HerbFlow organisierten) zu laden, Sitzungen und Geräte zu prüfen, Vorverarbeitungen (SNV, MSC, Ableitungen) anzuwenden und die Spektren nach Arten zu erkunden – direkt im Browser.
 
 [Testversion (auf Portugiesisch)]{.selo}
 

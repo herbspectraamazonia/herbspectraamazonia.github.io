@@ -107,7 +107,7 @@ Técnicas y técnicos de herbario, curadoras y curadores, estudiantes de grado y
 
 Todos los talleres siguen el mismo protocolo de medición de exsicatas, basado en el [Protocolo iHerbSpec](https://iherbspec.github.io/protocol.html){target="_blank"}, desarrollado por una comunidad internacional de herbarios. Abarca desde la preparación de la muestra y la calibración del equipo hasta el registro de los espectros y sus metadatos. Eso es lo que permite unir los datos de herbarios distintos en un único acervo.
 
-[Conozca el protocolo y otros recursos](recursos.qmd){.link-seta}
+[Conozca el protocolo y otras herramientas](recursos.qmd){.link-seta}
 
 ::: convite
 ### ¿Quiere recibir un curso en su herbario?

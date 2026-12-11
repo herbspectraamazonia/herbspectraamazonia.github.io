@@ -221,9 +221,25 @@ mapa_html <- function(lang = "pt", altura = "560px", id = "mapa-cursos") {
   tx <- .tx[[lang]]; cu <- .cursos(lang); cu <- cu[!is.na(cu$lat), ]
   cu$status_txt <- unname(tx$status[cu$status])
   cu$formato_txt <- unname(tx$formato[cu$formato])
+  # Foto da fachada do herbário (opcional): assets/images/herbarios/SIGLA.jpg
+  r <- .raiz(); pre <- if (r == ".") "" else paste0(r, "/")
+  pasta <- file.path(r, "assets", "images", "herbarios")
+  fotos <- if (dir.exists(pasta)) list.files(pasta, pattern = "\\.(jpe?g|png|webp)$", ignore.case = TRUE) else character()
+  # Sem foto da fachada, usa a primeira foto da galeria daquele herbário (coluna "herbario" de fotos.csv)
+  fg <- tryCatch(.ler("fotos.csv"), error = function(e) NULL)
+  if (!is.null(fg) && "herbario" %in% names(fg)) {
+    fg <- fg[nzchar(fg$herbario) & file.exists(file.path(r, "assets", "images", "galeria", fg$arquivo)), ]
+  } else fg <- NULL
+  cu$foto <- vapply(strsplit(as.character(cu$siglas), " · ", fixed = TRUE), function(sg) {
+    sg <- tolower(trimws(sg))
+    f <- fotos[tolower(tools::file_path_sans_ext(fotos)) %in% sg]
+    if (length(f)) return(paste0(pre, "assets/images/herbarios/", f[1]))
+    if (!is.null(fg)) { g <- fg$arquivo[tolower(fg$herbario) %in% sg]
+      if (length(g)) return(paste0(pre, "assets/images/galeria/", g[1])) }
+    NA_character_ }, "")
   dados <- jsonlite::toJSON(cu, dataframe = "rows", na = "null", auto_unbox = TRUE)
   leg <- paste(vapply(names(tx$legenda), function(s) sprintf(
-    "<span class='leg-item'><span class='pin pin-%s'></span>%s</span>", s, tx$legenda[[s]]), ""), collapse = "")
+    "<span class='leg-item'><span class='museu museu-%s'><i class='bi bi-bank2'></i></span>%s</span>", s, tx$legenda[[s]]), ""), collapse = "")
   .html(
     "<link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'>",
     "<script src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'></script>",
@@ -233,18 +249,19 @@ mapa_html <- function(lang = "pt", altura = "560px", id = "mapa-cursos") {
     "var cor={realizado:'#ffd23f',andamento:'#ff5a5f',previsto:'#7fd8ff'};",
     "var map=L.map(el,{scrollWheelZoom:false,zoomSnap:0.25,attributionControl:true});",
     "L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,attribution:'Imagery &copy; Esri'}).addTo(map);",
-    "var hub=D.filter(function(d){return d.hub})[0]||D[0];",
+    "var hub=D.filter(function(d){return d.hub})[0]||D[0], hover=window.matchMedia('(hover: hover)').matches;",
     "function curva(a,b){var p=[],lat1=a.lat,lng1=a.lng,lat2=b.lat,lng2=b.lng,dx=lng2-lng1,dy=lat2-lat1,",
     " cx=(lng1+lng2)/2-dy*0.25,cy=(lat1+lat2)/2+dx*0.25;",
     " for(var t=0;t<=1.0001;t+=0.04){var x=(1-t)*(1-t)*lng1+2*(1-t)*t*cx+t*t*lng2,y=(1-t)*(1-t)*lat1+2*(1-t)*t*cy+t*t*lat2;p.push([y,x]);}return p;}",
     "var pts=[];",
     "D.forEach(function(d){pts.push([d.lat,d.lng]);",
     " if(!d.hub){L.polyline(curva(hub,d),{color:cor[d.status],weight:2.5,opacity:1,dashArray:'6 6',interactive:false}).addTo(map);}",
-    " var ic=L.divIcon({className:'',html:'<span class=\"pin pin-'+d.status+(d.hub?' pin-hub':'')+'\"></span>',iconSize:[22,22],iconAnchor:[11,11]});",
-    " var pop='<div class=\"pop\"><div class=\"pop-st pop-'+d.status+'\">'+d.status_txt+'</div><div class=\"pop-t\">'+d.cidade+', '+d.pais+'</div>'+",
+    " var tam=d.hub?36:28, ic=L.divIcon({className:'',html:'<span class=\"museu museu-'+d.status+(d.hub?' museu-hub':'')+'\"><i class=\"bi bi-bank2\"></i></span>',iconSize:[tam,tam],iconAnchor:[tam/2,tam/2]});",
+    " var pop=(d.foto?'<img class=\"pop-foto\" src=\"'+d.foto+'\" alt=\"\">':'')+'<div class=\"pop\"><div class=\"pop-st pop-'+d.status+'\">'+d.status_txt+'</div><div class=\"pop-t\">'+d.cidade+', '+d.pais+'</div>'+",
     "  '<div class=\"pop-s\"><b>'+d.siglas+'</b> · '+d.instituicao+'</div>'+",
     "  '<div class=\"pop-m\">'+d.formato_txt+(d.periodo?' · '+d.periodo:'')+(d.participantes?' · '+d.participantes+' '+PT:'')+'</div></div>';",
-    " L.marker([d.lat,d.lng],{icon:ic,riseOnHover:true}).addTo(map).bindPopup(pop)",
+    " var mk=L.marker([d.lat,d.lng],{icon:ic,riseOnHover:true}).addTo(map); if(hover){mk.on('mouseover',function(){mk.openPopup();});}",
+    " mk.bindPopup(pop,{minWidth:d.foto?240:60,maxWidth:260,className:d.foto?'pop-com-foto':''})",
     "  .bindTooltip(d.siglas,{permanent:true,direction:(d.siglas==='UFPA'?'bottom':'right'),offset:(d.siglas==='UFPA'?[0,10]:[10,0]),className:'map-label'});",
     "});",
     "var pq=window.innerWidth<768; map.fitBounds(pts,pq?{paddingTopLeft:[24,24],paddingBottomRight:[72,24]}:{paddingTopLeft:[40,40],paddingBottomRight:[60,80]});",
@@ -352,7 +369,7 @@ logos_html <- function(lang = "pt") {
     x <- lo[lo$grupo == g, ]
     if (!nrow(x)) next
     imgs <- paste(sprintf("<img src='%sassets/images/logos/%s/%s' alt='%s'>", pre, g, x$arquivo, x$nome), collapse = "")
-    out <- c(out, sprintf("<div class='logos-grupo'><span class='logos-tit'>%s</span><div class='logos-lista'>%s</div></div>",
+    out <- c(out, sprintf("<div class='logos-grupo logos-%s'><span class='logos-tit'>%s</span><div class='logos-lista'>%s</div></div>", g,
                           tit[[g]], imgs))
   }
   if (length(out)) .html("<div class='logos'>", paste(out, collapse = ""), "</div>")
@@ -360,3 +377,101 @@ logos_html <- function(lang = "pt") {
 
 # Seção "fluxo de trabalho" (passo a passo da página inicial)
 source(file.path(.raiz(), "R", "fluxo.R"), encoding = "UTF-8", local = environment())
+
+# ---------------------------------------------------------------------
+# "O que é um herbário" + "Parecidas, mas diferentes" (página inicial)
+# Fotos em assets/images/herbario/
+# ---------------------------------------------------------------------
+herbario_html <- function(lang = "pt") {
+  r <- .raiz(); pre <- if (r == ".") "" else paste0(r, "/")
+  im <- function(f) paste0(pre, "assets/images/herbario/", f)
+  T <- list(
+    pt = list(
+      cards = list(
+        c("05-bogota-sinchi-leitura.jpg", "Uma biblioteca de plantas", "Cada exsicata é um ramo coletado na natureza, prensado, seco e montado numa folha de cartolina. Juntas, milhares delas registram a flora de uma região."),
+        c("armarios-herbario.jpg", "Guardadas para durar séculos", "As exsicatas ficam em armários fechados, organizadas por família, gênero e espécie, protegidas da umidade e dos insetos. Bem cuidadas, duram centenas de anos."),
+        c("etiqueta-inpa41195.jpg", "Cada etiqueta conta uma história", "Quem coletou, onde, quando e como era a árvore. Esta foi coletada em 1973 no Rio Cuieiras (AM) e identificada por um especialista em 1984."),
+        c("24-espectrometro-nir.jpg", "Por que medimos espectros nelas", "As plantas do herbário já foram identificadas por especialistas. Ler a luz que suas folhas refletem não danifica nada e transforma décadas de coletas em referência para reconhecer novas plantas.")),
+      eb = "Parecidas, mas diferentes", h = "Para o olho, quase iguais",
+      txt = "Estas duas árvores da Amazônia Central são da mesma família da castanha-do-brasil. Sem flores e frutos, até especialistas podem confundi-las. No estudo de Durgante et al. (2013), a assinatura espectral das folhas separou essas duas espécies em quase todos os casos.",
+      zoom = "Clique para ampliar"),
+    es = list(
+      cards = list(
+        c("05-bogota-sinchi-leitura.jpg", "Una biblioteca de plantas", "Cada exsicata es una rama colectada en la naturaleza, prensada, secada y montada sobre una cartulina. Juntas, miles de ellas registran la flora de una región."),
+        c("armarios-herbario.jpg", "Guardadas para durar siglos", "Las exsicatas se guardan en armarios cerrados, ordenadas por familia, género y especie, protegidas de la humedad y de los insectos. Bien cuidadas, duran cientos de años."),
+        c("etiqueta-inpa41195.jpg", "Cada etiqueta cuenta una historia", "Quién colectó, dónde, cuándo y cómo era el árbol. Esta fue colectada en 1973 en el río Cuieiras (Amazonas, Brasil) e identificada por un especialista en 1984."),
+        c("24-espectrometro-nir.jpg", "Por qué medimos espectros en ellas", "Las plantas del herbario ya fueron identificadas por especialistas. Leer la luz que reflejan sus hojas no daña nada y convierte décadas de colectas en una referencia para reconocer nuevas plantas.")),
+      eb = "Parecidas, pero diferentes", h = "A simple vista, casi iguales",
+      txt = "Estos dos árboles de la Amazonía Central son de la misma familia que la castaña amazónica. Sin flores ni frutos, incluso los especialistas pueden confundirlos. En el estudio de Durgante et al. (2013), la firma espectral de las hojas separó estas dos especies en casi todos los casos.",
+      zoom = "Haga clic para ampliar"),
+    en = list(
+      cards = list(
+        c("05-bogota-sinchi-leitura.jpg", "A library of plants", "Each specimen is a branch collected in the wild, pressed, dried and mounted on a sheet of card. Together, thousands of them record the flora of a region."),
+        c("armarios-herbario.jpg", "Kept to last for centuries", "Specimens are stored in closed cabinets, arranged by family, genus and species, protected from humidity and insects. Well cared for, they last hundreds of years."),
+        c("etiqueta-inpa41195.jpg", "Every label tells a story", "Who collected it, where, when and what the tree looked like. This one was collected in 1973 on the Cuieiras River (Amazonas, Brazil) and identified by a specialist in 1984."),
+        c("24-espectrometro-nir.jpg", "Why we measure their spectra", "Herbarium plants have already been identified by specialists. Reading the light their leaves reflect harms nothing and turns decades of collections into a reference for recognizing new plants.")),
+      eb = "Alike, yet different", h = "To the eye, almost the same",
+      txt = "These two Central Amazonian trees belong to the same family as the Brazil nut. Without flowers or fruits, even specialists can mistake one for the other. In the study by Durgante et al. (2013), the spectral signature of the leaves told these two species apart in almost every case.",
+      zoom = "Click to enlarge"),
+    de = list(
+      cards = list(
+        c("05-bogota-sinchi-leitura.jpg", "Eine Bibliothek der Pflanzen", "Jeder Herbarbeleg ist ein in der Natur gesammelter Zweig, gepresst, getrocknet und auf einen Karton montiert. Tausende davon dokumentieren gemeinsam die Flora einer Region."),
+        c("armarios-herbario.jpg", "Aufbewahrt für Jahrhunderte", "Die Belege lagern in geschlossenen Schränken, geordnet nach Familie, Gattung und Art, geschützt vor Feuchtigkeit und Insekten. Gut gepflegt halten sie Hunderte von Jahren."),
+        c("etiqueta-inpa41195.jpg", "Jedes Etikett erzählt eine Geschichte", "Wer gesammelt hat, wo, wann und wie der Baum aussah. Dieser Beleg wurde 1973 am Rio Cuieiras (Amazonas, Brasilien) gesammelt und 1984 von einem Spezialisten bestimmt."),
+        c("24-espectrometro-nir.jpg", "Warum wir ihre Spektren messen", "Die Pflanzen im Herbarium wurden bereits von Spezialisten bestimmt. Das Licht zu messen, das ihre Blätter reflektieren, beschädigt nichts und macht Jahrzehnte an Sammlungen zur Referenz, um neue Pflanzen zu erkennen.")),
+      eb = "Ähnlich und doch verschieden", h = "Für das Auge fast gleich",
+      txt = "Diese beiden Bäume aus dem zentralen Amazonasgebiet gehören zur selben Familie wie die Paranuss. Ohne Blüten und Früchte können selbst Fachleute sie verwechseln. In der Studie von Durgante et al. (2013) trennte die spektrale Signatur der Blätter diese beiden Arten in fast allen Fällen.",
+      zoom = "Zum Vergrößern klicken"))[[lang]]
+  cards <- paste(vapply(T$cards, function(x) sprintf(
+    "<div class='herb-card'><div class='herb-foto'><img src='%s' alt='' loading='lazy'></div><h3>%s</h3><p>%s</p></div>",
+    im(x[1]), x[2], x[3]), ""), collapse = "")
+  fig <- function(f, sp, inpa) sprintf(
+    "<figure class='par-item'><a class='lightbox' href='%s' data-gallery='par' title='%s'><img src='%s' alt='%s' loading='lazy'></a><figcaption><em>%s</em><span>%s</span></figcaption></figure>",
+    im(f), paste(sp, inpa), im(f), sp, sp, inpa)
+  .html("<div class='herb-cards'>", cards, "</div>",
+        "<div class='par'><div class='par-txt'>",
+        sprintf("<span class='eyebrow'>%s</span><h3 class='par-h'>%s</h3><p>%s</p><p class='par-zoom'><i class='bi bi-zoom-in'></i> %s</p>", T$eb, T$h, T$txt, T$zoom),
+        "</div><div class='par-fotos'>",
+        fig("eschweilera-collina-inpa41195.jpg", "Eschweilera collina", "INPA 41195"),
+        fig("eschweilera-pseudodecolorans-inpa202289.jpg", "Eschweilera pseudodecolorans", "INPA 202289"),
+        "</div></div>")
+}
+
+# ---- Como funciona: tres momentos (substitui o passo a passo) ----
+momentos_html <- function(lang = "pt") {
+  r <- .raiz(); pre <- if (r == ".") "" else paste0(r, "/")
+  im <- function(f) paste0(pre, "assets/images/galeria/", f)
+  fer <- paste0(if (lang == "pt") pre else "", "recursos.html")
+  fotos <- c("07-quito-inabio-leitura.jpg", "17-tefe-idsm-leitura.jpg", "23-curvas-espectrais.jpg")
+  T <- list(
+    pt = list(m = list(
+      c("A exsicata", "Escolhemos no herbário uma planta já identificada por especialistas, às vezes coletada há décadas."),
+      c("A leitura", "O espectrômetro encosta na folha seca e mede a luz que ela reflete. Nada é cortado, e cada leitura leva segundos."),
+      c("A assinatura", "Surge na tela a curva espectral da folha, que entra no banco de dados da rede junto com as informações da exsicata.")),
+      prot = "Nas leituras seguimos o protocolo internacional do <a href='https://iherbspec.github.io/protocol.html' target='_blank'>iHerbSpec</a> e o protocolo do Herbário INPA, usado nos nossos cursos.",
+      mais = "Ver ferramentas"),
+    es = list(m = list(
+      c("La exsicata", "Elegimos en el herbario una planta ya identificada por especialistas, a veces colectada hace décadas."),
+      c("La lectura", "El espectrómetro toca la hoja seca y mide la luz que refleja. No se corta nada, y cada lectura toma segundos."),
+      c("La firma", "En la pantalla aparece la curva espectral de la hoja, que entra en la base de datos de la red junto con la información de la exsicata.")),
+      prot = "En las lecturas seguimos el protocolo internacional de <a href='https://iherbspec.github.io/protocol.html' target='_blank'>iHerbSpec</a> y el protocolo del Herbario INPA, usado en nuestros cursos.",
+      mais = "Ver herramientas"),
+    en = list(m = list(
+      c("The specimen", "We pick a plant in the herbarium that specialists have already identified, sometimes collected decades ago."),
+      c("The reading", "The spectrometer touches the dry leaf and measures the light it reflects. Nothing is cut, and each reading takes seconds."),
+      c("The signature", "The leaf's spectral curve appears on screen and goes into the network's database together with the specimen's information.")),
+      prot = "Our readings follow the international <a href='https://iherbspec.github.io/protocol.html' target='_blank'>iHerbSpec</a> protocol and the INPA Herbarium protocol used in our courses.",
+      mais = "See tools"),
+    de = list(m = list(
+      c("Der Beleg", "Wir wählen im Herbarium eine Pflanze, die Fachleute bereits bestimmt haben, manchmal vor Jahrzehnten gesammelt."),
+      c("Die Messung", "Das Spektrometer berührt das trockene Blatt und misst das Licht, das es reflektiert. Nichts wird zerschnitten, jede Messung dauert Sekunden."),
+      c("Die Signatur", "Auf dem Bildschirm erscheint die Spektralkurve des Blattes. Sie kommt zusammen mit den Daten des Belegs in die Datenbank des Netzwerks.")),
+      prot = "Wir messen nach dem internationalen Protokoll von <a href='https://iherbspec.github.io/protocol.html' target='_blank'>iHerbSpec</a> und dem Protokoll des Herbariums INPA, das wir in unseren Kursen verwenden.",
+      mais = "Werkzeuge ansehen"))
+  t <- T[[lang]]
+  cards <- vapply(1:3, function(i) sprintf(
+    "<figure class='momento'><div class='momento-foto'><img src='%s' alt='%s' loading='lazy'></div><figcaption><span class='momento-n'>0%d</span><h3>%s</h3><p>%s</p></figcaption></figure>",
+    im(fotos[i]), t$m[[i]][1], i, t$m[[i]][1], t$m[[i]][2]), "")
+  cat("<div class='momentos'>", paste(cards, collapse = "<i class='bi bi-arrow-right momento-seta' aria-hidden='true'></i>"), "</div>",
+      sprintf("<p class='momentos-prot'><i class='bi bi-clipboard-check'></i> %s <a class='link-seta' href='%s'>%s</a></p>", t$prot, fer, t$mais), sep = "")
+}

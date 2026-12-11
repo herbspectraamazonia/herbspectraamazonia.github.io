@@ -107,7 +107,7 @@ Für Herbarpersonal, Kuratorinnen und Kuratoren, Studierende und Forschende, die
 
 Alle Workshops folgen demselben Messprotokoll für Herbarbelege, basierend auf dem [iHerbSpec-Protokoll](https://iherbspec.github.io/protocol.html){target="_blank"}, das von einer internationalen Gemeinschaft von Herbarien entwickelt wurde. Es reicht von der Probenvorbereitung und Gerätekalibrierung bis zur Erfassung der Spektren und ihrer Metadaten. Nur so lassen sich Daten aus verschiedenen Herbarien zu einer Sammlung zusammenführen.
 
-[Zum Protokoll und weiteren Ressourcen](recursos.qmd){.link-seta}
+[Zum Protokoll und weiteren Werkzeugen](recursos.qmd){.link-seta}
 
 ::: convite
 ### Möchten Sie einen Kurs in Ihrem Herbarium?
